@@ -103,6 +103,7 @@ its text one character at a time (`CFG.charMs`, default 16 ms, ±50% jitter). Pr
 |---|---|
 | `\n` | New line |
 | `<delay>4000ms</delay>` | Pause; the cursor blinks meanwhile |
+| `<wait-click>` | Pause until the visitor clicks anywhere on the page; the cursor blinks meanwhile. The click isn't consumed: on an `<a>` link it still opens or downloads (and the program carries on), on a `<prog>` link or `< BACK` it navigates away as usual, and anywhere else it just carries on. The click that started the program doesn't count. Clicks inside a video embed don't reach the page, so they don't count either |
 | `<cls>` | Clear the screen; the cursor returns to the top left |
 | `<replace hold="2000ms">old<with hold="1000ms">new</replace>` | Type *old*, hold, backspace it one character at a time (`CFG.eraseMinMs`–`eraseMaxMs`, 30–100 ms apart), hold again, then type *new*. Both holds are optional |
 | `MM-DD-YY`, `HH:MM:SS`, `HH:MM` | Replaced with the local date and time when the program starts |
@@ -114,18 +115,19 @@ its text one character at a time (`CFG.charMs`, default 16 ms, ±50% jitter). Pr
 | `<prog ref=next>text</prog>` | A link to the program right after this one in the list (its index + 1), tagged or not; otherwise a normal `<prog>` link (`one-way`, `no-stack` and `bmpage` work as usual). `next` is reserved, never a program's tag. In the last program it's broken (grey, inert) |
 | `<stop>` (very last characters) | The startup sequence stops after this program |
 | `<goto ref="label">` (very last characters, instead of `<stop>`) | When the program finishes, jumps to the program tagged *label* like a one-way link: nav stack cleared, the target becomes the base page and the sequence carries on from it. Doesn't fire if the program is cut short; a missing tag stops like `<stop>`; ignored inside `<gosub>` templates |
-| `<stop make-cookie>` (very last characters) | Same, and sets the returning-visitor flag when the program finishes (any completed render, however it was reached) |
+| `<stop make-token>` (very last characters) | Same, and sets the returning-visitor flag when the program finishes (any completed render, however it was reached) |
 | `<landing>` (very first characters, before any `<tag>`) | Marks the landing program for returning visitors. Not displayed; even a leading space disables it |
 | `<set-bookmark page=N>` | Raises the bookmark to *N* (quotes optional). It only goes up: if *N* is less than or equal to the stored bookmark, nothing happens. See **Bookmark** below |
 | `<prog ref="label" bmpage=N>`, `<a href="…" bmpage=N>` | Gates the link on the bookmark (quotes optional; combines with the other attributes in any order). *N* above the bookmark: plain grey text, no link; *N* equal to it: a normal link (the next section); *N* below: still a link, in the same light green (`CFG.highTextColor`) but not bold. A bookmark of `CFG.bookmarkAll` (100) or more opens every such link, bright. Without `bmpage`, a link is unaffected |
-| `<delete-cookie>` | Clears the returning-visitor flag at that point in the program, and turns `<in-startup>` back on: the programs that start after it see the startup sequence as on again, until it ends as usual |
-| `<have-cookie>yes<else>no</have-cookie>` | Branches on the returning-visitor flag. When the program starts, before anything else, the block is replaced by *yes* (flag set) or *no* (not set), exactly as written (spaces included), and that text then runs like any other program text: links, `<delay>`, `<gosub>`, even the program's closing `<stop>`, `<stop make-cookie>` or `<goto>`. `<else>` is required (a block without exactly one expands to nothing, with a console warning); either branch may be empty; blocks nest. Evaluated once per run, so a `<delete-cookie>` earlier in the same program doesn't change it (a BACK re-render evaluates it again). Keep `<landing>` and `<tag>` outside it. Templates' blocks resolve the same way |
-| `<in-startup>yes<else>no</in-startup>` | Same rules as `<have-cookie>`, branching on whether the startup sequence is still on: true from launch until the sequence ends (a program ending in `<stop>`/`<stop make-cookie>` completes, or the programs run out; a `<goto>` or one-way link carries it on, and pages linked from it still count as in it). False from the start when launch goes straight to the `<landing>` program, and false once the sequence has ended, until a `<delete-cookie>` turns it back on. The two kinds nest inside each other |
+| `<make-token>` | Sets the returning-visitor flag at that point in the program, without stopping (unlike `<stop make-token>`). `<in-startup>` is unchanged. A `<have-token>` in the same program was already resolved when it started, so only programs that start after it see the change |
+| `<delete-token>` | Clears the returning-visitor flag at that point in the program, and turns `<in-startup>` back on: the programs that start after it see the startup sequence as on again, until it ends as usual |
+| `<have-token>yes<else>no</have-token>` | Branches on the returning-visitor flag. When the program starts, before anything else, the block is replaced by *yes* (flag set) or *no* (not set), exactly as written (spaces included), and that text then runs like any other program text: links, `<delay>`, `<gosub>`, even the program's closing `<stop>`, `<stop make-token>` or `<goto>`. `<else>` is required (a block without exactly one expands to nothing, with a console warning); either branch may be empty; blocks nest. Evaluated once per run, so a `<delete-token>` earlier in the same program doesn't change it (a BACK re-render evaluates it again). Keep `<landing>` and `<tag>` outside it. Templates' blocks resolve the same way |
+| `<in-startup>yes<else>no</in-startup>` | Same rules as `<have-token>`, branching on whether the startup sequence is still on: true from launch until the sequence ends (a program ending in `<stop>`/`<stop make-token>` completes, or the programs run out; a `<goto>` or one-way link carries it on, and pages linked from it still count as in it). False from the start when launch goes straight to the `<landing>` program, and false once the sequence has ended, until a `<delete-token>` turns it back on. The two kinds nest inside each other |
 | `<a href="files/report.pdf">text</a>` | A web link, underlined. Relative hrefs (no leading `/`) resolve against the page, so they work on localhost, GitHub Pages and `file://`; absolute `https://…` hrefs work too. Opens in the same tab (Ctrl/Cmd- or middle-click: new tab) |
 | `<a href="…" download>` / `download="name.pdf"` | Download instead of navigate, optionally saving as *name* (default: the URL's file name). A link to another origin (e.g. `https://hypergames.ai/…` viewed from localhost) is fetched and saved, which needs the server to allow CORS (GitHub Pages does); if the fetch fails (no CORS, offline, `file://`) it just opens |
-| `<a transcript="name.txt">text</a>` | Downloads a plaintext transcript of the site as *name* (`download` optional): the welcome screen, then each section it links to, screen by screen, as a returning visitor sees them, with the footer, images, side pages and CONTINUE/BACK/MAIN MENU links left out; videos become their YouTube URL |
+| `<a transcript="name.txt">text</a>` | Downloads a plaintext transcript of the site as *name* (`download` optional): the welcome screen, then each section it links to, screen by screen, as a returning visitor sees them, with the footer, images, side pages and CONTINUE/BACK/MENU/MAIN MENU links left out (a `next`, `back` or `welcome` link worded as part of a sentence keeps its text); videos become their YouTube URL |
 | `<a href="…" target="_blank">` | Always open in a new tab |
-| `<gosub ref="label">` | Pastes the program tagged *label* in place, as if written there: its text types and its commands (`<delay>`, `<cls>`, links, `<delete-cookie>`, …) run inline. Its own `<tag>`/`<landing>`/`<stop …>` are ignored. Templates can include templates; cycles and missing refs paste nothing |
+| `<gosub ref="label">` | Pastes the program tagged *label* in place, as if written there: its text types and its commands (`<delay>`, `<cls>`, links, `<delete-token>`, …) run inline. Its own `<tag>`/`<landing>`/`<stop …>` are ignored. Templates can include templates; cycles and missing refs paste nothing |
 | `<bottom-row>`, `<bottom-row delta=-1>`, `<bottom-row fit>` | Moves the write head and cursor to the left edge of the panel's last visible row, or `delta` rows above it (`delta` ≤ 0). Nothing is erased; text written there draws over whatever is on that row. Re-anchors when the window resizes. `fit` moves it up as many rows as the text after it wraps to (up to the next `<bottom-row>`, `<top-row>` or `<cls>`), so that block ends on the bottom row however narrow the window: a footer that wraps never runs off the panel. `<bottom-row delta=1>` parks the cursor one row below the bottom row, out of the way (e.g. as the last thing on a video page); it's a parking spot only, so don't type anything after it (the screen doesn't scroll for it) |
 | `<top-row>`, `<top-row delta=2>` | Moves the write head and cursor to the left edge of the panel's top row, or `delta` rows below it (`delta` ≥ 0). Like `<bottom-row>`, nothing is erased. The program is responsible for a row that fits the panel |
 | `<center>text</center>` | Centres *text* horizontally on its line: typing starts where the finished line will be centred. Tags inside work as usual (links, `<delay>`, …). Longer than a line, it wraps by word and each row is centred on its own (a `\n` inside is a hard break); nothing moves as it types. It never moves back over text already on that line (if it won't fit after it, it starts on the next row). Straight after an `<image-embed>` or `<video-embed>`, it's a caption: if the embed doesn't need the area's full height, the two go together as one block centred in the area, the caption just under the media (`CFG.captionGap`, default half a row, apart); otherwise the caption ends on the bottom row, however many rows it takes, and the embed fills the area above it |
@@ -159,7 +161,7 @@ carries on after it unless that program ends with `<stop>` — so programs place
 are reachable only through links.
 
 **One-shot `noDisplayDelay`:** while set, the next program runs with no waits at all — no `<delay>`
-pauses, no typing gaps, and no replace effect (only the `<with>` text; `<freakout>` text already faded away) — so its final text appears
+pauses, no `<wait-click>`, no typing gaps, and no replace effect (only the `<with>` text; `<freakout>` text already faded away) — so its final text appears
 at once; `<cls>` still clears. It turns itself off once that program finishes. It starts OFF; `< BACK` sets it.
 
 **Video pages:** a video with a hand-made label and prev/next links on the bottom row:
@@ -177,19 +179,19 @@ last row at any width and parks the cursor out of the way.
 run in the startup sequence, put templates after a `<stop>` program so they only appear where
 they're included.
 
-**Returning visitors:** the "cookie" is a presence-only flag in `localStorage`
+**Returning visitors:** the "token" is a presence-only flag in `localStorage`
 (key `skip_long_intro`), so it also works from `file://`. At launch, if the number of programs starting
 with `<landing>` isn't exactly one, the flag is cleared. With no flag, the console starts at the program tagged `start` (program 0 if none is);
 with the flag, the `<landing>` program runs first (as the base page). Either way the rain appears
 only when a program runs `<start-rain>` — put one at the top of the landing program to have rain
 straight away for returning visitors. Clearing the site's data resets it.
 
-**Bookmark:** a number in `localStorage` (key `bookmark`; `CFG.bookmarkDefault`, 2, until one is
+**Bookmark:** a number in `localStorage` (key `bookmark`; `CFG.bookmarkDefault`, 1, until one is
 stored) that walks visitors through the sections in order while letting them review finished ones
 in any order. Give each menu link `bmpage=N` for its section, and end each section's last page
 with `<set-bookmark page=N+1>` before its MAIN MENU link: the menu then shows the sections done in
 light green but not bold, the next one bold, and the rest as grey text that isn't a link yet. The bookmark only
-goes up, so revisiting an earlier section doesn't lower it; `<delete-cookie>` leaves it alone.
+goes up, so revisiting an earlier section doesn't lower it; `<delete-token>` leaves it alone.
 `<set-bookmark page=100>` (`CFG.bookmarkAll`) opens everything. Each link checks the bookmark as
 it's typed, so a `<set-bookmark>` affects links after it, from the same program on.
 
@@ -197,11 +199,11 @@ it's typed, so a `<set-bookmark>` affects links after it, from the same program 
 program that's both part of the sequence and the landing's `<goto>` target can tell which way the
 visitor came in.
 
-A program can also branch on the flag with `<have-cookie>`:
+A program can also branch on the flag with `<have-token>`:
 
 ```js
-'<tag>hello</tag><have-cookie>Welcome back.<else>First time here?</have-cookie><stop>',
-'<tag>menu</tag><have-cookie><prog ref="news">What\'s new</prog><stop><else><prog ref="intro">Start here</prog><stop make-cookie></have-cookie>',
+'<tag>hello</tag><have-token>Welcome back.<else>First time here?</have-token><stop>',
+'<tag>menu</tag><have-token><prog ref="news">What\'s new</prog><stop><else><prog ref="intro">Start here</prog><stop make-token></have-token>',
 ```
 
 ## JavaScript API
@@ -221,7 +223,7 @@ MatrixConsole.navigate('about');         // open the program tagged "about" (as 
 MatrixConsole.navigate('about', { oneWay: true });  // as a one-way link: no < BACK, stack cleared
 MatrixConsole.navigate('about', { noStack: true }); // as a no-stack link: replaces the current page
 MatrixConsole.back();                    // same as clicking < BACK; MatrixConsole.navDepth = stack depth
-MatrixConsole.makeCookie(); MatrixConsole.hasCookie(); MatrixConsole.deleteCookie();  // the returning-visitor flag
+MatrixConsole.makeToken(); MatrixConsole.hasToken(); MatrixConsole.deleteToken();  // the returning-visitor flag
 MatrixConsole.getBookmark(); MatrixConsole.setBookmark(3);  // the bookmark (setBookmark only raises it); localStorage.removeItem('bookmark') resets it
 MatrixConsole.noDisplayDelay = true;     // next program appears at once: no delays or replace effect (one-shot)
 ```

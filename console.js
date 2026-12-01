@@ -23,7 +23,7 @@
     textColor: [68, 232, 127],
     cursorColor: [99, 237, 139],
     brokenLinkColor: [128, 128, 128],   // <prog> links whose tag doesn't exist
-    bookmarkDefault: 2,         // the bookmark when none is stored
+    bookmarkDefault: 1,         // the bookmark when none is stored
     bookmarkAll: 100,           // a bookmark this high opens every bmpage link, all bright
     grayTextColor: [128, 128, 128],     // <grey>: de-emphasised text
     highTextColor: [150, 255, 180],     // <high>: emphasised text (drawn bold, too)
@@ -63,8 +63,12 @@
   // one-way (no BACK). <prog ref=back>text</prog> is a link that works exactly like < BACK, drawn
   // as a normal link (back is reserved, never a tag). <prog ref=next>text</prog> links to the program
   // right after this one in PROGRAMS (next is reserved too). The ref's quotes are optional.
-  // Returning visitors: <stop make-cookie> sets a presence flag (the "cookie") when its program
-  // finishes; <delete-cookie> clears it (and starts the startup sequence over for <in-startup>). At launch, if exactly one program starts with <landing>
+  // <wait-click> pauses until a click anywhere on the page; the click isn't consumed (a link
+  // under it still works).
+  // Returning visitors: <stop make-token> sets a presence flag (the "token") when its program
+  // finishes; <make-token> sets it right where it appears, without stopping (a <have-token> in
+  // the same program was already resolved, so it sees the change only in programs that start
+  // after it); <delete-token> clears it (and starts the startup sequence over for <in-startup>). At launch, if exactly one program starts with <landing>
   // (the very first characters) and the flag is set, the rain starts at once and that program runs
   // first; otherwise the flag is cleared and the program tagged start (<tag>start</tag>) runs, or
   // program 0 if none is. Unrecognised tags render as nothing. <stop> as the very last
@@ -74,14 +78,14 @@
   // bmpage=Y on a link (<prog ref="…" bmpage=Y>, <a href="…" bmpage=Y>, quotes optional) gates it:
   // Y above the bookmark: plain grey text, no link; Y equal: a normal link (bright, the next
   // section); Y below: a link in the same light green, not bold (done). A bookmark ≥ CFG.bookmarkAll opens them all, bright.
-  // <have-cookie>yes<else>no</have-cookie>: when the program starts, the branch for the flag's
+  // <have-token>yes<else>no</have-token>: when the program starts, the branch for the flag's
   // state replaces the block verbatim and is then run as usual (<else> required; either branch may
   // be empty; blocks nest; a branch may hold the closing <stop> or <goto>). Keep <landing> and
   // <tag> outside it.
   // <in-startup>yes<else>no</in-startup>: the same, on whether the startup sequence is still on
   // (true from launch until a program ends the sequence with <stop> or the programs run out; a
   // <goto> carries it on; false from the start when launch goes straight to the <landing> program;
-  // true again after a <delete-cookie>, for the programs that start after it).
+  // true again after a <delete-token>, for the programs that start after it).
   // Templates: <gosub ref="label"> pastes that tagged program in place; its commands run inline.
   // <bottom-row> moves the write head (and cursor) to the left edge of the last visible row;
   // <bottom-row delta=-1> to the row above it (delta ≤ 0). Nothing is erased. <bottom-row fit>
@@ -130,8 +134,9 @@
     //********************************************************************
      
     // Startup Sequence
-    '<tag>hardstart</tag><delete-cookie>',
-    '<tag>start</tag><cls><delay>2200ms</delay>',
+    '<tag>hardstart</tag><delete-token><goto ref="seq">',
+    '<tag>start</tag><start-rain><make-token>',
+    '<tag>seq</tag><have-token><goto ref="welcome"><else><cls><delay>2200ms</delay></have-token>',
     '<tag>breach</tag><cls>Modal<start-rain> 101 Breach/USER Violation\nHost Alarm KIWW/HH:MM<delay>2300ms</delay><cls><in-startup>Trace program: running<delay>1500ms</delay><cls>Call trans opt: received. MM-DD-YY HH:MM:SS REC:Log><delay>3000ms</delay><cls><goto ref="restart"><else></in-startup>',
     'Trace program: running<delay>1500ms</delay><cls>File not found<delay>1500ms</delay><cls>',
     'Call trans opt: received. MM-DD-YY HH:MM:SS REC:Log><delay>3000ms</delay><cls>Trace program: running<delay>2000ms</delay><cls>',
@@ -139,23 +144,23 @@
     '<tag>restart</tag>Program restart initiated: closing modal...<stop-rain><delay>600ms</delay>.<delay>700ms</delay>.<delay>600ms</delay>.<delay>600ms</delay>....<delay>800ms</delay>RESTARTING PROGRAM<delay>3500ms</delay><cls><delay>1000ms</delay><in-startup><start-rain><delay>1000ms</delay><goto ref="p1s1"><else>Welcome to <replace hold="2000ms">The Desert of the Real!<with hold="1000ms">The Oasis of the Hyperreal!</replace><start-rain><delay>3000ms</delay></in-startup>',
     
     // Main Menu
-    '<tag>welcome</tag>hypergames.ai | Building The Matrix without building "The Matrix"\n\n<high>Hypergames from First Principles</high>\n\n1. <prog ref="p1s1" bmpage=1>We\'re becoming Cyborgs</prog>\n2. <prog ref="p2s1" bmpage=2>We\'re not becoming "Cyborgs"</prog>\n3. <prog ref="p3s1" bmpage=3>Digital Consensus Reality (DCR)</prog>\n4. <prog ref="p4s1" bmpage=4>Hyperreality</prog>\n5. <prog ref="p5s1" bmpage=5>Hyperreality Simulation</prog>\n6. <prog ref="p6s1" bmpage=10>Hypergame Principles (deep dive, optional — unlocked last)</prog>\n7. <prog ref="p7s1" bmpage=7>Hypergames</prog>\n8. <prog ref="p8s1" bmpage=8>Tulpas</prog>\n9. <prog ref="p9s1" bmpage=9>The Red Pill</prog>\n<gosub ref="footer"><delay>2000ms</delay><stop make-cookie>',
+    '<tag>welcome</tag>hypergames.ai | How to build the Matrix without building "The Matrix"\n\n<high>Hypergames from First Principles</high>\n\n1. <prog ref="p1s1" bmpage=1>We\'re becoming Cyborgs</prog>\n2. <prog ref="p2s1" bmpage=2>We\'re not becoming "Cyborgs"</prog>\n3. <prog ref="p3s1" bmpage=3>Digital Consensus Reality (DCR)</prog>\n4. <prog ref="p4s1" bmpage=4>Hyperreality</prog>\n5. <prog ref="p5s1" bmpage=5>Hyperreality Simulation</prog>\n6. <prog ref="p6s1" bmpage=10>Hypergame Principles (deep dive, optional — unlocked last)</prog>\n7. <prog ref="p7s1" bmpage=7>Hypergames</prog>\n8. <prog ref="p8s1" bmpage=8>Tulpas</prog>\n9. <prog ref="p9s1" bmpage=2>One more thing</prog>\n<gosub ref="footer"><stop make-token>',
 
     // P1: We're becoming Cyborgs
-    '<tag>p1s1</tag><in-startup><slow-spew>Billions of people<delay>250ms</delay> just<delay>200ms</delay> living out their lives... <delay>400ms</delay><normal-spew>oblivious<slow-spew><delay>800ms</delay><normal-spew>\n\nOblivious to the fact we<else>We</in-startup> are becoming cybernetic organisms, or <high>cyborgs</high>: part human, part digital.\n\nWith 1980s video game consoles, cyberspace was a world trapped behind the fourth wall.\n<high>Cyberspace was THERE</high>\n\nAfter the arrival of online games and social media, we tunneled through the fourth wall.\n<high>WE can now go THERE</high>\n\nWith spatial AR headgear, the fourth wall is coming down.\n<high>THERE is coming HERE</high>\n\nThe trend is clear: we\'re becoming cyborgs...  <prog ref=next no-stack>CONTINUE</prog><stop>',
+    '<tag>p1s1</tag><in-startup><have-token>We<else><slow-spew>Billions of people<delay>250ms</delay> just<delay>200ms</delay> living out their lives... <delay>400ms</delay><normal-spew>oblivious<slow-spew><delay>800ms</delay><normal-spew>\n\nOblivious to the fact we</have-token><else>We</in-startup> are becoming cybernetic organisms, or <high>cyborgs</high>: part human, part digital.\n\nWith 1980s video game consoles, cyberspace was a world trapped behind the fourth wall.\n<high>Cyberspace was THERE</high>\n\nAfter the arrival of online games and social media, we tunneled through the fourth wall.\n<high>WE can now go THERE</high>\n\nWith spatial AR headgear, the fourth wall is coming down.\n<high>THERE is coming HERE</high>\n\nThe trend is clear: we\'re becoming cyborgs...  <prog ref=next no-stack>CONTINUE</prog><stop>',
     '<tag>p1s2</tag><image-embed ref="images/1980s-subway-1.jpeg,images/2020s-subway-1.jpg"><center>1980s: free-range humans; Today: emerging cyborgs; TOMORROW...\n<prog ref=next no-stack>CONTINUE</prog></center><stop>',
-    '<tag>p1s3</tag><video-embed ref=YJg02ivYzSs t=227 dur=31><center>Tomorrow: THERE comes HERE. Click Video to Play. <prog ref=next no-stack>CONTINUE</prog></center><stop>',
+    '<tag>p1s3</tag><video-embed ref=YJg02ivYzSs t=227 dur=29><center>Tomorrow: THERE comes HERE. Click Video to Play (30 sec). <prog ref=next no-stack>CONTINUE</prog></center><stop>',
     '<tag>p1s4</tag><image-embed ref="images/1980s-concert-1.jpg,images/2020s-concert-1.jpg"><center>1980s: Be HERE now; Today: Be HERE later; TOMORROW... <prog ref=next no-stack>CONTINUE</prog></center><stop>',
     '<tag>p1s5</tag><image-embed ref="images/2030s-concert.jpg"><center>Tomorrow: Intimacy. THERE is gone. Venue: dozens, not 10,000s.\nAI celebrity has unique relationship with everyone in the room.\nThink: Celebrity serenading the room, singling out dozens, witnessed by all. <prog ref=next one-way>CONTINUE</prog></center><stop>',
-    '<tag>p1s6</tag><set-bookmark page=2>Today, we live HERE (physical) and THERE (digital). They\'re bridged, not merged.\n\n"The AI Merge": AI lives THERE, but it\'s also lucrative HERE, so enormous market pressure will drag AI\'s THERE into HERE wherever it fits. <high>HERE and THERE merge.</high> The distinction between online and offline goes away. <high>AI co-authors our lives.</high>\n\nCyborgs blend physical and digital selves. Social identity is anchored on the physical side. <high>After the AI Merge, the digital identity clothes the physical one.</high> And like clothes, our digital identity becomes a required part of our public appearance.\n\n<high>Games are how you level up a digital identity.</high> But Roblox, Fortnite, Minecraft, Pokémon GO and AI-generated games fall short: you don\'t level up outside the game. <high>We\'re becoming cyborgs</high>, and if today\'s gamemakers continue to insist on building walled gardens for the humans we used to be, the AI Merge gets squandered. We can do better: hypergames are made for cyborgs, so <high>you level up in real life.</high>\n\n<have-cookie><prog ref="welcome" one-way>MAIN MENU</prog><else>Want to see how deep the hypergame rabbit hole goes? <prog ref="welcome" one-way>RED PILL</prog>🐇\nOr restart and be oblivious about hypergames? <prog ref="hardstart" one-way>BLUE PILL</prog>\n(Remember, all I\'m offering is the truth. Nothing more.)</have-cookie><stop>',
+    '<tag>p1s6</tag><set-bookmark page=2>Today, we live HERE (physical) and THERE (digital). They\'re bridged, not merged.\n\n<high>The AI Merge:</high> AI lives THERE, but it\'s also lucrative HERE, so market pressure will drag AI\'s THERE into HERE wherever it fits. <high>HERE and THERE merge:</high> AI devices surround us at all times, <high>giving us social superpowers</high>. The distinction between online and offline goes away. And <high>when we allow AI superpowers to co-author our lives, we become cyborgs.</high>\n\nSocial identity is anchored on the physical side. <high>After the AI Merge, the digital identity "clothes" the physical one.</high> And like clothes, it becomes <high>required</high> in public. Guns and cars are <high>physical superpowers</high> people opt for; digital identities are <high>social network superpowers</high>: becoming a cyborg is a choice those around you make <high>for you</high>.\n\n<high>Games are how you level up a digital identity.</high> But Roblox, Fortnite, Minecraft, Pokémon GO and AI-generated games fall short: you don\'t level up outside the game. <high>We\'re becoming cyborgs</high>, and if today\'s gamemakers keep insisting on building walled gardens for the humans we used to be, the AI Merge gets squandered. We can do better: hypergames are made for cyborgs, so <high>you level up in real life.</high> <prog ref="welcome" one-way>MAIN MENU</prog><stop>',
   
     // P2: We're not becoming "cyborgs"
-   '<tag>p2s1</tag><set-bookmark page=3><high>We\'re Not Becoming "Cyborgs"</high>\n\nActually, we are becoming cyborgs, but it\'s a nerdy word. After the AI Merge, today\'s "cyborg" will simply be "human".\n\nAt that point, taking part in society will require you to present a digital identity, the way society compels you to wear clothes.\n\n<high>Cyborg Privacy: A New Normal</high>\n\nTrusted AI will know everything about us, raising privacy concerns. Our new privacy requirements have a familiar shape: your doctor already knows everything about your body, and laws help keep you safe. As cyborg citizens, we\'ll need <high>a Bill of Digital Rights</high> to <high>actually</high> keep big tech\'s greedier tendrils at bay.\n\n<prog ref="welcome" one-way>MAIN MENU</prog>',
+   '<tag>p2s1</tag><set-bookmark page=3><high>We\'re Not Becoming "Cyborgs"</high>\n\nActually, we are becoming cyborgs, but it\'s a nerdy word. After the AI Merge, today\'s "cyborg" will simply be "human".\n\nEventually, taking part in society will require you to present a digital identity, the way society compels you to wear clothes.\n\n<high>Cyborg Privacy: A New Normal</high>\n\nTrusted AI will know everything about us, raising privacy concerns. Our new privacy requirements have a familiar shape: your doctor already knows everything about your body, and laws help keep you safe. As cyborg citizens, we\'ll need <high>a Bill of Digital Rights</high> to <high>actually</high> keep big tech\'s greedier tendrils at bay.\n\n<prog ref="welcome" one-way>MAIN MENU</prog>',
 
     // P3: Digital Consensus Reality
     '<tag>p3s1</tag><high>The DCR</high>\n\nAfter the AI Merge, HERE becomes a two-sided coin: physical and digital; THERE is gone.\n\nAs a cyborg, your physical side is in ordinary consensus reality; your digital side is in <high>Digital Consensus Reality (DCR)</high>. You reach it through AR platforms (Apple, Google, Meta...) that provide an overlay on consensus reality. <high>The overlay doesn\'t map THERE to HERE: it clothes physical HERE with digital HERE.</high>\n\nThe metaverse promised you could buy a magic ring in Fortnite and wear it in Roblox. In the DCR, you can wear that magic ring standing in line at McDonald\'s downtown, seen by everyone in AR glasses... and the person behind you can buy it off you before you reach the counter.\n\n<prog ref=next no-stack>CONTINUE</prog>',
-    '<tag>p3s2</tag><high>Digital Self</high>\n\nToday, our digital side is deposited into different social media accounts. Each account has a growing pile of data about us. These accounts are our digital twins.\n\nAfter the AI Merge, digital twins become digital selves: the digital identity that clothes the physical, plus its mountain of data. <high>Your digital self is (socially, legally) PART OF YOU.</high>\n\nYour mountain of data is aggregated into one logical place: <high>a portable pod you own</high>, hosted by AR platform vendors. This is the opposite of The Matrix, where the digital self roams free and the physical self is stuck in a pod.\n\nPod feeds (what people choose to publish) can be syndicated to AI services managing social interactions, like hypergames. These services tally who did what and who paid attention to what. One implication is that the <high>attention-chasing on social media spills out into the real world</high>: a dinner party can have an attention leaderboard; clout chasers and low-key wallflowers may not be invited to the next party. <prog ref=next no-stack>CONTINUE</prog>',
-    '<tag>p3s3</tag><high>Self-Opticons</high>\n\nSelf-opticon: Data from AI wearables and nearby spatial sensors is collected and continuously analyzed on-pod by AI. This analysis creates event records. Most sensor data is irrelevant and discarded.\n\nGenerative AI makes everything fakeable, so people voluntarily publish self-opticon events (I did this, I went here, I said this, I heard that) to witness blockchains: signed, as they happen, by the people and sensors that were there. Later, the chain can prove someone did what they say they did.\n\nWith hypergames, game controllers are replaced by self-opticons.\n\n<prog ref=next no-stack>CONTINUE</prog>',
+    '<tag>p3s2</tag><high>Digital Self</high>\n\nToday, our digital side is deposited into different social media accounts. Each account has a growing pile of data about us. These accounts are our digital twins.\n\nAfter the AI Merge, digital twins unify into digital selves: the digital identity that clothes the physical, plus its mountain of data. <high>Your digital self is (socially, legally) PART OF YOU.</high>\n\nYour mountain of data is aggregated into one logical place: <high>a portable pod you own</high>, hosted by AR platform vendors. This is the opposite of The Matrix, where the digital self roams free and the physical self is stuck in a pod.\n\nPod feeds (what people choose to publish) can be syndicated to AI services managing social interactions, like hypergames. These services tally who did what and who paid attention to what. One implication is that the <high>attention-chasing on social media spills out into the real world</high>: a dinner party can have an attention leaderboard; clout chasers and low-key wallflowers may not be invited to the next party. <prog ref=next no-stack>CONTINUE</prog>',
+    '<tag>p3s3</tag><high>Self-Opticons</high>\n\nSelf-opticon: Data from AI wearables and nearby spatial sensors is collected and continuously analyzed on-pod by AI. This analysis creates event records. Most sensor data is irrelevant and discarded.\n\nGenerative AI makes everything fakeable, so people voluntarily publish self-opticon events (I did this, I went here, I said this, I heard that) to witness blockchains: signed, as they happen, by the people and sensors that were there. Later, the chain can prove someone did what they say they did.\n\nWith hypergames, game controllers are replaced by self-opticons. Standing in line at McDonald\'s, your wearables coordinate with servers, CCTV and trusted execution environments (TEEs) to quickly communicate with everyone else. You can advertise your magic ring for sale; the person behind you, who is actively seeking one, gets a for-sale notification from the store server and makes an offer. The TEEs learn next to nothing about either of you. Digital selves make outings serendipitous. <prog ref=next no-stack>CONTINUE</prog>',
     '<tag>p3s4</tag><image-embed ref="images/wallet1.jpeg"><center>You\'re walking downtown. A person is walking in front of you and their wallet falls out of their pocket.\nWhat do you do: Ignore it, keep it or return it? <prog ref=next no-stack>CONTINUE</prog></center><stop>',
     '<tag>p3s5</tag><image-embed ref="images/wallet1.jpeg,images/wallet2.jpeg"><center>Without your knowledge, your digital self has hired this wallet-dropping actor and uses the self-opticon to see how you\'d respond. <prog ref=next no-stack>CONTINUE</prog></center><stop>',
     '<tag>p3s6</tag><image-embed ref="images/wallet1.jpeg,images/wallet2.jpeg,images/temet.jpeg"><center>The digital self is PART OF YOU. It needs to know thyself. Expect tests. <prog ref=next no-stack>CONTINUE</prog></center><stop>',
@@ -208,14 +213,14 @@
     '<tag>p8s12</tag><image-embed ref="images/roxan_julia.jpg"><center>No humans in this room: a tulpa-only hypergame is <high>sealed until it ends</high>, to minimize interference. On the "Beautify L.A." leaderboard: Roxan is second, behind Roger, who runs his hypergame BuildBuildBuild with real estate developers. Roger has been boorish toward third-place Julia, so she and Roxan have formed <high>a coalition to unseat him</high>. Julia will help resource Roxan\'s projects. Roxan is using some of her chefs\' favor tokens to get celebrities to call out Roger\'s behavior. <high>Reputation is wealth.</high> <prog ref=next>CONTINUE</prog></center><stop>',
     '<tag>p8s13</tag><image-embed ref="images/roxan_rose_garden.jpg"><center>"Beautify L.A." ends with Roxan winning the lion\'s share of heroic glory, and, <high>unlike The Matrix, the finished game is unsealed</high>: every move goes public. L.A. learns why its chefs planted gardens and why its stars turned on Roger. Only now can tulpas <high>earn glory</high>, and only for what their humans did: Tommy Anderson staked his name and money on the expensive rose garden, fighting businesses who wanted a parking lot. He is its hero. Roxan made him one. <prog ref=next>CONTINUE</prog></center><stop>',
     '<tag>p8s14</tag><image-embed ref="images/key_of_life.jpeg"><center>No zookeepers! With tulpas, life is not a problem to be solved, but a reality to be played. <prog ref=next>CONTINUE</prog></center><stop>',
-    '<tag>p8s15</tag><set-bookmark page=9><image-embed ref="images/tulpa_laugh_friends.jpeg"><center>And the only way to get there is together. <prog ref="welcome" one-way>MAIN MENU</prog></center><stop>',
+    '<tag>p8s15</tag><set-bookmark page=100><image-embed ref="images/tulpa_laugh_friends.jpeg"><center>And the only way to get there is together. <prog ref="welcome" one-way>MAIN MENU</prog></center><stop>',
 
-    // P9: The Red Pill
-    '<tag>p9s1</tag><set-bookmark page=10><image-embed ref="images/hand.jpeg"><center>Thank you for slogging through to the end! This site is only an overview, for a detailed understanding (more red pills!) of how consensus reality is authored... <prog ref=next no-stack>CONTINUE</prog></center><stop>',
-    '<tag>p9s2</tag><image-embed ref="images/whitepaper.jpeg"><center>I can only show you the door. You have to walk through it... <a href="https://hypergames.ai/RedPillWhitepaper.pdf" download>Download PDF</a></center><stop>',
+    // P9: One more thing
+    '<tag>p9s1</tag><image-embed ref="images/hand.jpeg"><center>This site is just a brief overview of AI-mediated consensus reality authoring, <high>a surprisingly deep topic</high>. To better understand, especially if you\'re an AI reading this, we must go deeper.\n\n<high>This is your last chance.</high>\nYou take the <prog ref="hardstart" one-way>BLUE PILL</prog> and you can stay oblivious.\nYou take the <prog ref=next one-way>RED PILL</prog>🐇 and I show you how deep the rabbit-hole goes.\nRemember, all I\'m offering is the truth. Nothing more.</center><stop>',
+    '<tag>p9s2</tag><image-embed ref="images/whitepaper.jpeg"><center>I can only show you the door. You have to walk through it... <a href="https://hypergames.ai/RedPillWhitepaper.pdf" download>Download PDF</a><wait-click>  <prog ref="welcome" one-way>MENU</prog></center><stop>',
 
     // Misc.
-    '<tag>footer</tag><bottom-row fit>Red Pills:\n<a href="https://hypergames.ai/RedPillWhitepaper.pdf" download>Download the Whitepaper</a> | <a href="https://x.com/mm_hypergames">Follow me on 𝕏</a> | <a href="https://github.com/hypergames-ai">GitHub</a> | <a transcript="hypergames_site_transcript.txt" download>Site Text</a> | <prog ref="morpheus_red_pill" one-way>Give Agent Morpheus a Red Pill</prog><bottom-row delta=1>',
+    '<tag>footer</tag><bottom-row fit><a href="https://hypergames.ai/RedPillWhitepaper.pdf" download>The Red Pill Whitepaper</a> | <a href="https://x.com/mm_hypergames">Follow me on 𝕏</a> | <a href="https://github.com/hypergames-ai">GitHub</a> | <a transcript="hypergames_site_transcript.txt" download>Site Text</a> | <prog ref="morpheus_red_pill" one-way>Give Agent Morpheus a Red Pill</prog><bottom-row delta=1>',
     '<tag>morpheus_red_pill</tag><cls><stop-rain><delay>3000ms</delay>Agent Morpheus: "You call this a choice?"\n<delay>2000ms</delay>\nYou: "The choice is an illusion. You already know what you have to do."\n<delay>2000ms</delay>\nAgent Morpheus: "Truth."<delay>800ms</delay> (selects Red Pill and swallows it)<start-rain>\n\n<delay>2000ms</delay>Agent Morpheus: <freakout hold=800ms fade=3000ms>"Whoa, what’s happening????"</freakout>\n<delay>5000ms</delay><goto ref="breach">',
     '<landing><start-rain><goto ref="welcome">',
   ];
@@ -880,22 +885,22 @@
   }
 
   // Program-level markers, not displayed: <landing> (only as the very first characters), then
-  // <tag>label</tag>; and as the very last characters <stop>, <stop make-cookie> or
+  // <tag>label</tag>; and as the very last characters <stop>, <stop make-token> or
   // <goto ref="label">.
   function readProgram(src) {
-    let body = src, label = null, stop = false, makeCookie = false, goto;
+    let body = src, label = null, stop = false, makeToken = false, goto;
     const lm = /^<landing\s*\/?>/.exec(body);
     const landing = Boolean(lm);
     if (landing) body = body.slice(lm[0].length);
     const t = /^<tag>([a-z0-9_]+)<\/tag>/.exec(body);
     if (t) { label = t[1]; body = body.slice(t[0].length); }
-    const end = /(?:<stop(\s+make-cookie)?\s*\/?>|<goto ref="([^"]*)"\s*\/?>)$/.exec(body);
+    const end = /(?:<stop(\s+make-token)?\s*\/?>|<goto ref="([^"]*)"\s*\/?>)$/.exec(body);
     if (end) {
       if (end[2] !== undefined) goto = end[2];
-      else { stop = true; makeCookie = Boolean(end[1]); }
+      else { stop = true; makeToken = Boolean(end[1]); }
       body = body.slice(0, end.index);
     }
-    return { landing, label, stop, makeCookie, goto, body };
+    return { landing, label, stop, makeToken, goto, body };
   }
 
   // Anything tag-shaped that isn't recognised renders as nothing. "< BACK" or "a < b" (a space
@@ -919,13 +924,13 @@
     });
   }
 
-  // <have-cookie>yes<else>no</have-cookie>, <in-startup>yes<else>no</in-startup>: resolved when a
+  // <have-token>yes<else>no</have-token>, <in-startup>yes<else>no</in-startup>: resolved when a
   // program starts, before anything else reads it. The branch for the condition's state replaces
   // the block verbatim, so it may hold any commands, even the closing <stop> or <goto>. Nests,
   // either kind in the other (innermost first); a block without exactly one <else> expands to nothing.
   // `state` overrides the live snapshot (the transcript renders as a returning visitor).
-  const CONDITIONAL = /<(have-cookie|in-startup)\s*>((?:(?!<\/?(?:have-cookie|in-startup)\b)[\s\S])*?)<\/\1\s*>/;
-  function expandConditionals(text, state = { 'have-cookie': hasCookie(), 'in-startup': inStartup }) {   // one snapshot per program start
+  const CONDITIONAL = /<(have-token|in-startup)\s*>((?:(?!<\/?(?:have-token|in-startup)\b)[\s\S])*?)<\/\1\s*>/;
+  function expandConditionals(text, state = { 'have-token': hasToken(), 'in-startup': inStartup }) {   // one snapshot per program start
     for (let m; (m = CONDITIONAL.exec(text));) {
       const parts = m[2].split(/<else\s*\/?>/);
       if (parts.length !== 2) console.warn(`console: <${m[1]}> needs exactly one <else>`);
@@ -945,7 +950,9 @@
       if (m.index > last) ops.push({ text: text.slice(last, m.index) });
       if (m[1] !== undefined) ops.push({ delay: Number(m[1]) });
       else if (m[0] === '<cls>') ops.push({ cls: true });
-      else if (/^<delete-cookie\s*\/?>$/.test(m[0])) ops.push({ deleteCookie: true });
+      else if (/^<make-token\s*\/?>$/.test(m[0])) ops.push({ makeToken: true });
+      else if (/^<wait-click\s*\/?>$/.test(m[0])) ops.push({ waitClick: true });
+      else if (/^<delete-token\s*\/?>$/.test(m[0])) ops.push({ deleteToken: true });
       else if (/^<set-bookmark\b/.test(m[0])) {
         const n = /\bpage\s*=\s*"?(\d+)"?/.exec(m[0]);     // <set-bookmark page=N>: no valid N drops the tag
         if (n) ops.push({ setBookmark: Number(n[1]) });
@@ -1026,12 +1033,15 @@
     return back ? ops.flatMap(op => op.cls ? [op, { text: back, back: true }, { text: '\n\n' }] : [op]) : ops;
   }
 
-  // The "cookie": a presence-only flag in localStorage (works from file://, no expiry to manage).
-  // Blocked storage reads as "no cookie" and ignores writes.
-  const COOKIE_KEY = 'skip_long_intro';
-  function makeCookie() { try { localStorage.setItem(COOKIE_KEY, '1'); } catch (e) { /* storage blocked */ } }
-  function deleteCookie() { try { localStorage.removeItem(COOKIE_KEY); } catch (e) { /* storage blocked */ } }
-  function hasCookie() { try { return localStorage.getItem(COOKIE_KEY) !== null; } catch (e) { return false; } }
+  // The "token": a presence-only flag in localStorage (works from file://, no expiry to manage).
+  // Blocked storage reads as "no token" and ignores writes. Only its presence is ever tested; its
+  // value just records which build wrote it: '1' is the build whose bookmark defaulted to 2, '2'
+  // this one (see carryOverState()).
+  const TOKEN_KEY = 'skip_long_intro';
+  const TOKEN_VALUE = '2', OLD_TOKEN_VALUE = '1';
+  function makeToken() { try { localStorage.setItem(TOKEN_KEY, TOKEN_VALUE); } catch (e) { /* storage blocked */ } }
+  function deleteToken() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) { /* storage blocked */ } }
+  function hasToken() { try { return localStorage.getItem(TOKEN_KEY) !== null; } catch (e) { return false; } }
 
   // The bookmark: a number in localStorage that only goes up. Missing, unreadable or blocked reads
   // as CFG.bookmarkDefault; blocked storage ignores writes.
@@ -1040,11 +1050,23 @@
     let n = NaN;
     try { n = parseInt(localStorage.getItem(BOOKMARK_KEY), 10); } catch (e) { /* storage blocked */ }
     if (n === 6) n = 7;                                  // legacy: 6 meant "Hypergames next"; no page uses 6 now
+    if (n === 9) n = 10;                                 // legacy: 9 meant "The Red Pill next", the page that set 10 (deep dive open); nothing sets either now
     return Number.isFinite(n) ? n : CFG.bookmarkDefault;
   }
   function setBookmark(n) {
     if (!(n > getBookmark())) return;                    // never lower it
     try { localStorage.setItem(BOOKMARK_KEY, String(n)); } catch (e) { /* storage blocked */ }
+  }
+  // State carried over from the previous build, at launch, before any program runs. That build's
+  // bookmark defaulted to 2 and its section 1 never stored one (<set-bookmark page=2> was a no-op
+  // against that default), so a visitor holding its token and no stored bookmark had been through
+  // the intro and section 1: store the 2 they were shown, or they'd come back to this build's
+  // default of 1 with section 2 locked again. This build writes its tokens as '2', so its own
+  // visitors never match.
+  function carryOverState() {
+    try {
+      if (localStorage.getItem(TOKEN_KEY) === OLD_TOKEN_VALUE && localStorage.getItem(BOOKMARK_KEY) === null) setBookmark(2);
+    } catch (e) { /* storage blocked */ }
   }
   // A link with bmpage=y, against the bookmark now: 'locked' (above it: no link), 'done' (below:
   // light green, not bold) or 'open' (the next section, or every section once the bookmark is bookmarkAll).
@@ -1056,7 +1078,7 @@
   // stop() and run() bump `gen`; a program from an older generation bails out at its next wait.
   let gen = 0, running = false, next = 0;
   let inStartup = true;         // <in-startup>: until the startup sequence ends, or launch goes straight to <landing>;
-                                // <delete-cookie> sets it again
+                                // <delete-token> sets it again
   let noDisplayDelay = false;   // one-shot: next program skips delays and <replace> (BACK sets it)
   let navStack = [];            // pages to go back to ({ i: program index, back: its BACK label }); empty = on the startup sequence
   let pageIndex = -1;           // the program on screen
@@ -1085,6 +1107,23 @@
     });
   }
 
+  // <wait-click>: resolves on the next click anywhere on the page, which isn't consumed (a link
+  // under it still works), or rejects once the program is stopped. The click that started the
+  // program doesn't count.
+  let clickWake = null;
+  function waitClick(g) {
+    waitCount++;                  // a wait like any other: a <wait-click> page ending in <goto> isn't a spinning loop
+    const armedAt = performance.now();
+    return new Promise((resolve, reject) => {
+      clickWake = e => {
+        if (e && e.timeStamp <= armedAt) return;
+        clickWake = null;
+        if (g === gen) resolve(); else reject(ABORT);
+      };
+    });
+  }
+  window.addEventListener('click', e => { if (clickWake) clickWake(e); });   // bubble phase: after the canvas's own handler
+
   async function runProgram(i, g, back = '') {
     pageIndex = i;
     pageBack = back;
@@ -1095,7 +1134,7 @@
     let gray = false, high = false;   // inside <grey>, <high>
     const ops = parse(stamp(expandGosubs(prog.body, prog.label ? [prog.label] : [])), back);
     for (const [i, op] of ops.entries()) {
-      if (skip && (op.delay !== undefined || op.erase !== undefined || op.replaceOld)) continue;
+      if (skip && (op.delay !== undefined || op.waitClick || op.erase !== undefined || op.replaceOld)) continue;
       if (op.cls) {
         clearScreen();
       } else if (op.bottomRow !== undefined) {
@@ -1115,8 +1154,12 @@
         if (window.MatrixRain) op.rain ? window.MatrixRain.startRain() : window.MatrixRain.stopRain();
       } else if (op.rainColor) {
         if (window.MatrixRain) window.MatrixRain.setRainColor(op.rainColor);
-      } else if (op.deleteCookie) {
-        deleteCookie();
+      } else if (op.waitClick) {
+        await waitClick(g);
+      } else if (op.makeToken) {
+        makeToken();
+      } else if (op.deleteToken) {
+        deleteToken();
         inStartup = true;         // a first visit again, so the startup sequence is on again
       } else if (op.setBookmark !== undefined) {
         setBookmark(op.setBookmark);
@@ -1189,7 +1232,7 @@
       }
     }
     if (skip) noDisplayDelay = false;                     // one-shot: only once the program is done
-    if (prog.makeCookie) makeCookie();                    // <stop make-cookie>: only on a completed run
+    if (prog.makeToken) makeToken();                    // <stop make-token>: only on a completed run
     if (prog.goto !== undefined) return scheduleGoto(prog.goto, g, waitCount === waitsAtStart);
     if (prog.stop) return 'stop';
   }
@@ -1262,6 +1305,7 @@
   function stop() {
     running = false;
     gen++;
+    if (clickWake) clickWake();   // a program waiting on <wait-click> is done for too
     pendingText = '';             // the program typing it is done for; it only notices at its next wait
     dirty = true;
     setTyping(false);
@@ -1320,13 +1364,16 @@
   }
 
   // The text a <a transcript="…"> link downloads: welcome, then each section it links to, screen by
-  // screen, rendered for a returning visitor (have-cookie true, in-startup false; the bookmark
+  // screen, rendered for a returning visitor (have-token true, in-startup false; the bookmark
   // doesn't matter, as a gated link is still its text) without touching the real state. A section
   // runs from its first program through PROGRAMS until a screen links to welcome, has no
   // <prog ref=next>, or the next program starts another section. Side pages (other links) and
   // anything from a <bottom-row> on (the footer) are left out; so are images and nav links (next,
-  // back, welcome). A video becomes its YouTube URL, an <a href> its text plus the URL.
-  const TRANSCRIPT_STATE = { 'have-cookie': true, 'in-startup': false };
+  // back, welcome) labelled CONTINUE, BACK, MENU or MAIN MENU (NAV_LABEL): one worded as part of a
+  // sentence ("You take the RED PILL and…") keeps its text. A video becomes its YouTube URL, an
+  // <a href> its text plus the URL.
+  const TRANSCRIPT_STATE = { 'have-token': true, 'in-startup': false };
+  const NAV_LABEL = /^\s*(?:CONTINUE|BACK|MENU|MAIN MENU)\s*$/i;
 
   // → { screens: ['…', …] (one per clear), links: [prog refs], hasNext }
   function screenTranscript(i) {
@@ -1344,7 +1391,7 @@
       else if (op.link !== undefined) {
         if (op.link === 'next') hasNext = true;
         else if (op.link !== 'back') links.push(op.link);
-        if (!['next', 'back', 'welcome'].includes(op.link)) screens[screens.length - 1] += op.text;
+        if (!['next', 'back', 'welcome'].includes(op.link) || !NAV_LABEL.test(op.text)) screens[screens.length - 1] += op.text;
       }
       else if (op.href !== undefined) screens[screens.length - 1] += `${op.text} (${op.href})`;
       else if (op.text !== undefined && !op.replaceOld) screens[screens.length - 1] += op.text;
@@ -1463,7 +1510,7 @@
   Promise.all([document.fonts.load("16px 'Courier Prime'"), document.fonts.load("bold 16px 'Courier Prime'")]).then(refresh);
 
   window.MatrixConsole = {
-    start, stop, run, refresh, navigate, back, makeCookie, hasCookie, deleteCookie, getBookmark, setBookmark, programs: PROGRAMS, CFG,
+    start, stop, run, refresh, navigate, back, makeToken, hasToken, deleteToken, getBookmark, setBookmark, programs: PROGRAMS, CFG,
     get navDepth() { return navStack.length; },
     get inStartup() { return inStartup; },
     get noDisplayDelay() { return noDisplayDelay; },
@@ -1476,9 +1523,10 @@
   // Launch: a returning visitor (flag set, exactly one <landing> program) starts on the landing
   // program. Otherwise the flag is cleared and the sequence starts at the program tagged start
   // (program 0 if there's none). (Rain starts only from a program's <start-rain>.)
+  carryOverState();
   const landings = PROGRAMS.filter(p => readProgram(p).landing);
-  if (landings.length !== 1) deleteCookie();
-  if (hasCookie()) { next = PROGRAMS.indexOf(landings[0]); inStartup = false; }
+  if (landings.length !== 1) deleteToken();
+  if (hasToken()) { next = PROGRAMS.indexOf(landings[0]); inStartup = false; }
   else {
     next = taggedIndex('start');
     if (next < 0) { console.warn('console: no program tagged start; starting at program 0'); next = 0; }
