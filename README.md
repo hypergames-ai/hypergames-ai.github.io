@@ -118,7 +118,7 @@ its text one character at a time (`CFG.charMs`, default 16 ms, ±50% jitter). Pr
 | `<stop make-token>` (very last characters) | Same, and sets the returning-visitor flag when the program finishes (any completed render, however it was reached) |
 | `<landing>` (very first characters, before any `<tag>`) | Marks the landing program for returning visitors. Not displayed; even a leading space disables it |
 | `<set-bookmark page=N>` | Raises the bookmark to *N* (quotes optional). It only goes up: if *N* is less than or equal to the stored bookmark, nothing happens. See **Bookmark** below |
-| `<prog ref="label" bmpage=N>`, `<a href="…" bmpage=N>` | Gates the link on the bookmark (quotes optional; combines with the other attributes in any order). *N* above the bookmark: plain grey text, no link; *N* equal to it: a normal link (the next section); *N* below: still a link, in the same light green (`CFG.highTextColor`) but not bold. A bookmark of `CFG.bookmarkAll` (100) or more opens every such link, bright. Without `bmpage`, a link is unaffected |
+| `<prog ref="label" bmpage=N>`, `<a href="…" bmpage=N>` | Gates the link on the bookmark (quotes optional; combines with the other attributes in any order). *N* above the bookmark: plain grey text, no link; *N* equal to it: a normal link (the next section); *N* below: still a link, in the same light green (`CFG.highTextColor`) but not bold. *N* can be a list, `bmpage=2,100`: bright when the bookmark is any of them, grey while it is below them all, done otherwise. Without `bmpage`, a link is unaffected |
 | `<make-token>` | Sets the returning-visitor flag at that point in the program, without stopping (unlike `<stop make-token>`). `<in-startup>` is unchanged. A `<have-token>` in the same program was already resolved when it started, so only programs that start after it see the change |
 | `<delete-token>` | Clears the returning-visitor flag at that point in the program, and turns `<in-startup>` back on: the programs that start after it see the startup sequence as on again, until it ends as usual |
 | `<have-token>yes<else>no</have-token>` | Branches on the returning-visitor flag. When the program starts, before anything else, the block is replaced by *yes* (flag set) or *no* (not set), exactly as written (spaces included), and that text then runs like any other program text: links, `<delay>`, `<gosub>`, even the program's closing `<stop>`, `<stop make-token>` or `<goto>`. `<else>` is required (a block without exactly one expands to nothing, with a console warning); either branch may be empty; blocks nest. Evaluated once per run, so a `<delete-token>` earlier in the same program doesn't change it (a BACK re-render evaluates it again). Keep `<landing>` and `<tag>` outside it. Templates' blocks resolve the same way |
@@ -149,7 +149,7 @@ with the cursor. A two-level bloom (tight halo plus wide haze) is built in but o
 halfway between the film's pale mint and the rain's green. The cursor is a block about 1.75
 characters wide: steady while typing; when idle it beats every 900 ms — on for 300 ms, fading out
 over 200 ms, then dark for 400 ms. It stays steady under `prefers-reduced-motion`. Without WebGL it falls back to a 2D
-canvas. Tuning (`charMs`, `slowCharMs`, `fontVmax`, colours, `bookmarkDefault`, `bookmarkAll`, `imageGap`, `captionGap`, `imageWaitMs`, `glow`, `glowTight`/`glowWide`, `holdMs`, `fadeMs`,
+canvas. Tuning (`charMs`, `slowCharMs`, `fontVmax`, colours, `bookmarkDefault`, `imageGap`, `captionGap`, `imageWaitMs`, `glow`, `glowTight`/`glowWide`, `holdMs`, `fadeMs`,
 `beatMs`, and for `<freakout>`: `freakShake` (max jiggle, em), `freakBlur` (max blur σ, em),
 `freakCurve` (ramp steepness), `freakHz` (jiggle rate), `freakFadeOut` (fraction of `fade` spent fading out)) is in `CFG` at the top of `console.js`; call `MatrixConsole.refresh()` after changing it
 at runtime.
@@ -192,7 +192,7 @@ in any order. Give each menu link `bmpage=N` for its section, and end each secti
 with `<set-bookmark page=N+1>` before its MAIN MENU link: the menu then shows the sections done in
 light green but not bold, the next one bold, and the rest as grey text that isn't a link yet. The bookmark only
 goes up, so revisiting an earlier section doesn't lower it; `<delete-token>` leaves it alone.
-`<set-bookmark page=100>` (`CFG.bookmarkAll`) opens everything. Each link checks the bookmark as
+A link that should light up again later lists both pages: the menu's "One more thing" is `bmpage=2,100`, bright alongside section 2 and again once the deep dive's last page sets 100 (every other section done by then). Each link checks the bookmark as
 it's typed, so a `<set-bookmark>` affects links after it, from the same program on.
 
 `<in-startup>` tells a first run through the startup sequence apart from everything after it: a
