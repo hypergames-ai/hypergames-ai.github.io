@@ -6,7 +6,9 @@ slip behind it; every stream carries on behind the panel and re-emerges below it
 composition scales with the window and never scrolls. The panel is a small console that types
 out film-style "programs" behind a heartbeat cursor.
 
-No framework, no build step, no network requests.
+No framework, no network requests. The page itself needs no build step; one optional command,
+`node tools/build-text.js`, refreshes the text copy it carries for readers that can't run it (see
+[Text copy](#text-copy)).
 
 ## Run it
 
@@ -23,11 +25,13 @@ GitHub Pages can serve the repository root as-is.
 
 | File | What it does |
 |---|---|
-| `index.html` | Two canvases with the panel between them, the panel's full-screen button; inline SVG favicon |
+| `index.html` | Two canvases with the panel between them, the panel's full-screen button; inline SVG favicon; the site's text as hidden HTML and the description tag (both written by `tools/build-text.js`) |
 | `style.css` | Fixed full-viewport layers, no scrolling, panel size/centring/border/glow |
 | `rain.js` | Config, resize/DPR handling, rain simulation, splashes, render loop |
 | `console.js` | Console programs, parser, runner, text layout (word wrap, centred runs, embeds and their captions), heartbeat cursor and WebGL glow |
 | `fonts/OFL.txt` | Licence for Courier Prime, the console font (embedded in `style.css`) |
+| `transcript.txt` | The site's text, as the footer's Transcript link downloads it (written by `tools/build-text.js`) |
+| `tools/build-text.js` | Regenerates `transcript.txt` and the text copy in `index.html` from `console.js` (Node) |
 
 ## How it scales
 
@@ -125,7 +129,7 @@ its text one character at a time (`CFG.charMs`, default 16 ms, ±50% jitter). Pr
 | `<in-startup>yes<else>no</in-startup>` | Same rules as `<have-token>`, branching on whether the startup sequence is still on: true from launch until the sequence ends (a program ending in `<stop>`/`<stop make-token>` completes, or the programs run out; a `<goto>` or one-way link carries it on, and pages linked from it still count as in it). False from the start when launch goes straight to the `<landing>` program, and false once the sequence has ended, until a `<delete-token>` turns it back on. The two kinds nest inside each other |
 | `<a href="files/report.pdf">text</a>` | A web link, underlined. Relative hrefs (no leading `/`) resolve against the page, so they work on localhost, GitHub Pages and `file://`; absolute `https://…` hrefs work too. Opens in the same tab (Ctrl/Cmd- or middle-click: new tab) |
 | `<a href="…" download>` / `download="name.pdf"` | Download instead of navigate, optionally saving as *name* (default: the URL's file name). A link to another origin (e.g. `https://hypergames.ai/…` viewed from localhost) is fetched and saved, which needs the server to allow CORS (GitHub Pages does); if the fetch fails (no CORS, offline, `file://`) it just opens |
-| `<a transcript="name.txt">text</a>` | Downloads a plaintext transcript of the site as *name* (`download` optional): the welcome screen, then each section it links to, screen by screen, as a returning visitor sees them, with the footer, images, side pages and CONTINUE/BACK/MENU/MAIN MENU links left out (a `next`, `back` or `welcome` link worded as part of a sentence keeps its text); videos become their YouTube URL |
+| `<a transcript="name.txt">text</a>` | Downloads the site's text as *name* (`download` optional), as Markdown-flavoured plain text: the site's name and tagline, an opening, the Executive Summary, key terms, then each section the welcome screen links to, screen by screen, as a returning visitor sees them. Highlights are bold, pictures and the video are a line with their `alt` text, a side page (one a screen opens with a plain link, and the reader comes BACK from) follows the paragraph that links to it, and the footer and CONTINUE/BACK/MENU/MAIN MENU links are left out (a `next`, `back` or `welcome` link worded as part of a sentence keeps its text). See [Text copy](#text-copy) |
 | `<a href="…" target="_blank">` | Always open in a new tab |
 | `<gosub ref="label">` | Pastes the program tagged *label* in place, as if written there: its text types and its commands (`<delay>`, `<cls>`, links, `<delete-token>`, …) run inline. Its own `<tag>`/`<landing>`/`<stop …>` are ignored. Templates can include templates; cycles and missing refs paste nothing |
 | `<bottom-row>`, `<bottom-row delta=-1>`, `<bottom-row fit>` | Moves the write head and cursor to the left edge of the panel's last visible row, or `delta` rows above it (`delta` ≤ 0). Nothing is erased; text written there draws over whatever is on that row. Re-anchors when the window resizes. `fit` moves it up as many rows as the text after it wraps to (up to the next `<bottom-row>`, `<top-row>` or `<cls>`), so that block ends on the bottom row however narrow the window: a footer that wraps never runs off the panel. `<bottom-row delta=1>` parks the cursor one row below the bottom row, out of the way (e.g. as the last thing on a video page); it's a parking spot only, so don't type anything after it (the screen doesn't scroll for it) |
@@ -133,6 +137,7 @@ its text one character at a time (`CFG.charMs`, default 16 ms, ±50% jitter). Pr
 | `<center>text</center>` | Centres *text* horizontally on its line: typing starts where the finished line will be centred. Tags inside work as usual (links, `<delay>`, …). Longer than a line, it wraps by word and each row is centred on its own (a `\n` inside is a hard break); nothing moves as it types. It never moves back over text already on that line (if it won't fit after it, it starts on the next row). Straight after an `<image-embed>` or `<video-embed>`, it's a caption: if the embed doesn't need the area's full height, the two go together as one block centred in the area, the caption just under the media (`CFG.captionGap`, default half a row, apart); otherwise the caption ends on the bottom row, however many rows it takes, and the embed fills the area above it |
 | `<video-embed ref=YOUTUBE_ID>`, `<video-embed ref=YOUTUBE_ID t=90>`, `<video-embed ref=YOUTUBE_ID t=83 dur=22>` | A 16:9 YouTube player (standard embed: click to play; loops; suggestions limited to the same channel; fullscreen allowed; optional `t` = start offset in whole seconds, `90` or `90s`, quotes optional; optional `dur` = pause that many seconds after `t`, decimals allowed: the player holds that frame and play carries on from there. It pauses each time playback runs through that point, not when you seek past it. `dur` loads YouTube's IFrame Player API, from youtube.com, on first use), as large as fits between the write head's row (the next row if the line has text) and the bottom row, which stays free for a label and links: text after the tag goes there (a `<center>` caption: see `<center>`); centred both ways. Put it first to fill the panel; on a page with `< BACK` it starts below that line. The next clear removes it (any navigation, `<cls>`); a second one on the same screen replaces it. YouTube refuses to play it from a `file://` page ("Error 153 … Missing or Blocked Referrer Header"): test with a local server, e.g. `python3 -m http.server 8000`, then open http://localhost:8000 |
 | `<image-embed ref="files/image.png">`, `<image-embed ref="files/a.png,files/b.jpg">` | An image (site-relative path with extension, quotes optional) in the same area as `<video-embed>`: from the write head's row (the next row if the line has text) down to just above the bottom row, which stays free for a caption and links (text after the tag goes there; a `<center>` caption: see `<center>`; the text after the tag waits for the images to load, at most `CFG.imageWaitMs`, default 4 s). It's as large as fits that area, keeping its aspect ratio, and centred in it both ways. Several paths separated by commas show as a group, a small gap between neighbours (`CFG.imageGap`, default 2 character widths): either a row (all the same height, first on the left) or a column (all the same width, first on top), whichever makes the images larger in total, which usually means a row in a wide window and a column in a tall one. The group is as large as fits and centred both ways. Captions that say "left" and "right" read wrong in a column. They appear once all have loaded (a missing file shows nothing, logs a warning and drops out of the group). The next clear removes it (any navigation, `<cls>`); a later image or video on the same screen replaces it. Works from `file://` too |
+| `alt="…"` on `<image-embed>` / `<video-embed>` | What the embed shows: `<image-embed ref="files/cat.png" alt="A cat asleep on a sofa">`. It becomes the page's `<img alt>` (or the player's title) for screen readers, and the embed's line in the transcript. Double quotes are required, and the text can't contain `"`, `<` or `>`. For several images, give one description for the group or one per image separated by a vertical bar (`alt="first \| second"`, written without the backslash) |
 | `<freakout hold="1500ms" fade="3000ms">text</freakout>` | Types *text* normally; once it's all typed it holds still for `hold`, then shakes (a noisy x/y jiggle of the whole string) and blurs, both ramping up exponentially over `fade`; during the last 20% of `fade` it also fades linearly to invisible, and stays gone (the space it took stays empty). Quotes optional, either order, missing = 0 ms. Plain text only inside. An instant render shows the end state (nothing); under `prefers-reduced-motion` it blurs and fades without shaking |
 | `<start-rain>` | Starts the rain: drops begin falling in a staggered wave. No-op if it's already raining. The rain never starts by itself |
 | `<stop-rain>` | Stops the rain: drops already falling finish (and splash), no new ones form |
@@ -206,6 +211,30 @@ A program can also branch on the flag with `<have-token>`:
 '<tag>menu</tag><have-token><prog ref="news">What\'s new</prog><stop><else><prog ref="intro">Start here</prog><stop make-token></have-token>',
 ```
 
+## Text copy
+
+The console is a canvas, so its words aren't in the page for a screen reader, a search engine or an
+AI service asked to summarize the site. The site therefore carries its text three more ways, all
+produced by the same function in `console.js` (`transcriptText()`):
+
+- the footer's Transcript link downloads it;
+- `transcript.txt` holds it at a plain address (linked from the page's head);
+- `index.html` holds it as ordinary HTML in `<main id="transcript">`, which `style.css` clips out of
+  sight, and its description tag is the opening's first paragraph.
+
+The last two are files, so they need refreshing when the screens change:
+
+```sh
+node tools/build-text.js           # after editing console.js, before committing
+node tools/build-text.js --check   # change nothing; exit 1 if a copy is out of date
+```
+
+What goes in, in order: the welcome screen's first line; the program tagged `transcript_head` (never
+shown on screen); the Executive Summary (the program tagged `execsum`); the program tagged
+`transcript_terms` (key terms, also never shown); then each section in menu order, except that any
+whose menu text says "optional" goes last. A screen that opens with a wholly highlighted line gets
+that line as its heading. Give every picture and video an `alt`; the tool lists any without one.
+
 ## JavaScript API
 
 ```js
@@ -225,6 +254,7 @@ MatrixConsole.navigate('about', { noStack: true }); // as a no-stack link: repla
 MatrixConsole.back();                    // same as clicking < BACK; MatrixConsole.navDepth = stack depth
 MatrixConsole.makeToken(); MatrixConsole.hasToken(); MatrixConsole.deleteToken();  // the returning-visitor flag
 MatrixConsole.getBookmark(); MatrixConsole.setBookmark(3);  // the bookmark (setBookmark only raises it); localStorage.removeItem('bookmark') resets it
+MatrixConsole.transcriptText();          // the site's text, as the Transcript link downloads it
 MatrixConsole.noDisplayDelay = true;     // next program appears at once: no delays or replace effect (one-shot)
 ```
 

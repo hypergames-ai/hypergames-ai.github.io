@@ -117,3 +117,18 @@ html, body {
 }
 #video { background: #000; }
 .image { pointer-events: none; }   /* clicks go through to the canvas */
+
+/* The site's text as ordinary HTML (index.html's <main id="transcript">, written by
+   tools/build-text.js) for screen readers, search engines and AI summarizers: in the page, but
+   clipped to nothing, so the composition is unchanged. */
+#transcript {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
