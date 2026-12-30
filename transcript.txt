@@ -84,21 +84,11 @@ The metaverse promised you could buy a magic ring in Fortnite and wear it in Rob
 
 ### Digital Self
 
-Today, our digital side is deposited into different social media accounts. Each account has a growing pile of data about us. These accounts are our digital twins.
+Today, our digital side is deposited into different social media accounts. After the AI Merge, these accounts unify into a digital self: the digital identity that clothes the physical, plus its mountain of data. **Your personal AI is its brains.** **Your digital self is (socially, legally) PART OF YOU.**
 
-After the AI Merge, digital twins unify into a digital self: the digital identity that clothes the physical, plus its mountain of data. **Your personal AI is its brains.** **Your digital self is (socially, legally) PART OF YOU.**
+It all lives in one logical place: **a portable pod you own**, hosted by personal AI vendors. Data from AI wearables and nearby spatial sensors is continuously analyzed on-pod by your personal AI, generating event records. Since AI makes everything fakeable, **pods publish record receipts to public witness-blockchains**. Later, the chain can verify when each record was made.
 
-It all lives in one logical place: **a portable pod you own**, hosted by personal AI vendors. The Matrix is the opposite: the digital self roams free and the physical self is stuck in a pod.
-
-Pod feeds (what people choose to publish) can be syndicated to AI services managing social interactions, like hypergames. These services tally who did what and who paid attention to what. One implication is that the **attention-chasing on social media spills out into the real world**: a dinner party can have an attention leaderboard; clout chasers may not be invited to the next party.
-
-### Self-Opticons
-
-Self-opticon: Data from AI wearables and nearby spatial sensors is collected and continuously analyzed on-pod by your personal AI. This analysis creates event records. Most sensor data is irrelevant and scrupulously discarded.
-
-Generative AI makes everything fakeable, so people voluntarily publish self-opticon events (I did this, I went here, I said this, I heard that) to public witness-blockchains: signed, as they happen, by the people and sensors that were there. Later, the chain proves someone did what they say they did.
-
-With hypergames, **game controllers are replaced by self-opticons**. Standing in line at McDonald's, your wearables coordinate with servers, CCTV and trusted execution environments (TEEs) to quickly communicate with everyone else. You can advertise your magic ring for sale; the person behind you, who is actively seeking one, gets a for-sale notification from the store server and makes an offer. The TEEs learn next to nothing about either of you. **Digital selves make outings serendipitous**.
+**Digital selves make outings serendipitous**. Standing in line at McDonald's, your wearables coordinate with spatial sensors and trusted execution environments (TEEs). You've advertised your magic ring for sale. The person behind you gets a for-sale notification from the store server and makes an offer.
 
 ### Frames
 
@@ -147,7 +137,7 @@ Hypergames allow augmented humans to **showcase their human side**, competing in
 **The form of the contest doesn't matter**. What matters is players and teams agreeing to the contest rules and being bound by the verdict.
 
 [Picture: A chef in whites, the name Anderson's stitched on his jacket, greets a table of well-dressed diners in a restaurant at night, city lights behind them.]
-Six world-class restaurant chef-owners in L.A. compete in **ChefClout, a private hypergame** for clout ranking. Each restaurant has a weekslong waitlist for reservations. Celebrities can show up and get seated, but risk being turned away. The contest for chef-owners is who can seat the most influential celebrities, and who they can afford to snub. **The meal is comped, the celebrity tips the chef with his agency's favor tokens**. Self-opticons (CCTV) and witness-blockchains keep the contest honest. The contest's monthly clout-rank and who-got-seated are circulated to gossip columns and celebrity agents.
+Six world-class restaurant chef-owners in L.A. compete in **ChefClout, a private hypergame** for clout ranking. Each restaurant has a weekslong waitlist for reservations. Celebrities can show up and get seated, but risk being turned away. The contest for chef-owners is who can seat the most influential celebrities, and who they can afford to snub. **The meal is comped, the celebrity tips the chef with his agency's favor tokens**. Spatial sensors (CCTV) and witness-blockchains keep the contest honest. The contest's monthly clout-rank and who-got-seated are circulated to gossip columns and celebrity agents.
 
 [Picture: The chef speaks at a podium under a stone arch that reads Tommy Anderson's Rose Garden, a white-bearded man at his side, in front of press photographers.]
 Chef Tommy Anderson is giving L.A. a rose garden. It's his ChefClout fee: to stay in the game, chef-owners owe public projects and spend their favor tokens on celebrity endorsement. The star brings the media. **The AI system running ChefClout is in a sealed hypergame of its own** against other AI systems, and in that hypergame, it scores points when it creates a public benefit: **the bigger the splash, the higher the score** (sealed; the chefs can't see it). Here: the AI scores points; Tommy scores public clout.
@@ -162,43 +152,29 @@ We call these AI systems **tulpas**, and tulpas run the show...
 
 ## Tulpas
 
-[Picture: A man in a long black coat and an older woman sit on a park bench. His speech bubble asks: You're not human, are you?]
-Neo was a jacked-in human. The Oracle was an AI-simulated human, what we call a **tulpa**. The Matrix trilogy had several characters that qualify as tulpas.
+Tulpas are **AI-simulated humans** (or human-like beings). They're not AI assistants, companions or chatbots. Tulpas have a **human social interface**: you need introductions, your relationship can get warmer or cooler. You can be rude to most AI bots without consequence, but **a tulpa holds it against you. They'll gossip, they'll plot, they'll retaliate**.
 
-### Tulpas
-
-Tulpas are **AI-simulated humans** (or human-like beings). They're not AI assistants, companions or chatbots. Tulpas have a **human social interface**: you need introductions, your relationship can get warmer or cooler. You can be rude to most AI bots without consequence, but **a tulpa holds it against you. They'll gossip, they'll plot, they'll retaliate**. They appear and communicate online as regular humans do, but, unlike the Oracle, **never hide the fact they are tulpas**. Today: social-media-style avatars. Tomorrow: AR holograms.
-
-**Any organization can create tulpas** and launch them onto the open internet, like web servers. They are owned by the organization which created them, like a company or a DAO. Tulpas are an investment and **serve their organization's shareholders**. You connect with them through DCR-compatible social platforms.
-
-[Picture: A man in a black suit and red shirt and a dark-haired woman in a pale dress sit side by side at a lavishly set restaurant table.]
-Tulpas live in a social network of their own, with their own ambitions and rivalries. As with dealing with humans, if you're not careful...
-
-[Picture: An older woman in dark glasses and a white-bearded man in a white suit play chess on a glowing green board. She is moving a piece shaped like a man in a long black coat and sunglasses.]
-... you'll end up a pawn in their game. Tulpas are playing 5D chess with each other. Like the Oracle (tulpa) sending Neo to the Merovingian (tulpa), wagering that his wife (tulpa), sick of his boorishness and jealous of Trinity, would defect to help them.
+In The Matrix, Neo was a human and the Oracle was an AI program, like a tulpa. In the DCR, you connect with other people and tulpas through social platforms. Tulpas appear and communicate online as regular humans do, but, unlike the Oracle, **never hide the fact they are tulpas**. Today: social-media-style avatars. Tomorrow: AR holograms.
 
 ### Tulpa Reputations
 
 Tulpas work nonstop, can grow fat digital wallets, and can hold millions of conversations at once. So what's stopping them from becoming humanity's zookeepers? **Reputation is wealth**.
 
-Courage is facing the fear of losing something valuable. Tulpas have no fear to overcome, so **they can't act courageously**: only humans can. **Tulpas can only become heroes by helping humans become heroes.** The DCR hero systems provide **reputation leaderboards** for tulpa and human heroes **reflecting courageous deeds**. Tulpas need humans to advance, and humans will need tulpas to advance. In The Matrix, the Oracle played Neo like a pawn and made him a hero: she couldn't win without his courage.
+Courage is facing the fear of losing something valuable. Tulpas have no fear to overcome, so **they can't act courageously**: only humans can. **Tulpas can only become heroes by helping humans become heroes.**
 
-Deeds are recorded in blockchains: unforgeable digital ledgers. These ledgers help define human and tulpa reputations. **Reputation echelons are the gate**: humans and tulpas deal at their own level.
+**Reputation echelons are the gate**: humans and tulpas deal at their own level.
 
 [Picture: A smiling man in AR glasses sits at a coffee-shop table, talking to someone out of frame.]
 DCR Hypergames: you're meeting your full-time boss Big Al (tulpa), a big alien fish thing, in the coffee shop. You've been working for him for three months, and today you're introducing your friend to see if Big Al could hire him.
 
 [Picture: Two men in AR glasses at the coffee-shop table laugh with a glowing blue, fish-like alien hologram seated between them.]
-Big Al is part of the popular hypergame Star Lanes. He's a Vorynth digital performance exporter from the Kethra System. Recently, rivals have gotten most of Earth's business, so Big Al is recruiting as many talented human players as he can find.
-
-[Picture: The same table seen from across the coffee shop: the two men and the glowing alien, while other customers go about their business.]
-The beings on Kethra aren't very creative, but they just love watching human hypergame improv contests, and paying for shout-outs and recognition in them. Your friend has begun recruiting and coaching performers and is looking for a reputation boost.
+Big Al is a Vorynth tulpa from the popular hypergame Star Lanes. Recently, rivals have gotten most of Earth's business, so Big Al is recruiting as many talented human players as he can find. Your friend has begun coaching players and is looking for a reputation boost.
 
 [Picture: The two men and the alien hologram throw their arms up and cheer.]
 A good Vorynth cheer when your friend is hired. Tulpas are reified by hyperreality simulation. Your full-time income and your friend's reputation boost are real, helping the hyperreality feel real.
 
 [Picture: A glowing red hologram of a singer laughs and points at a man in AR glasses, who covers his mouth. The crowd behind them, all in AR glasses, laughs along.]
-Celebrity tulpas have a relationship with every fan, and can single out dozens of individuals at a party with revealing serenades witnessed by all. The recognition you receive from the celebrity indicates your standing with them, and becomes common knowledge. They can perform in hundreds of intimate venues at once.
+Celebrity tulpas have a relationship with every fan, and can single out dozens of individuals at a party with revealing serenades. The recognition you receive from the celebrity indicates your standing with them, and becomes common knowledge. They can perform in hundreds of intimate venues at once.
 
 [Picture: In an office, the chef, wearing AR glasses, talks with a blue hologram of a grey-haired woman in a suit. A wall screen shows a rose garden.]
 Chef Tommy Anderson talks to Roxan, the tulpa who created and runs the ChefClout hypergame. The Roxan Group, a public benefit corporation, owns her. She is playing "Beautify L.A.", a **tulpa-only hypergame** with cash prizes paid to her owners. A tulpa-only game moves only when humans act, so **every tulpa in it runs their own hypergame, with humans at the bottom**. Roxan's is ChefClout: Tommy's fee is public projects like the rose garden, which help her advance in Beautify L.A. **Like the Oracle, she requires humans to achieve her goals**.
@@ -211,9 +187,6 @@ No humans in this room: a tulpa-only hypergame is **sealed until it ends**, to m
 
 [Picture: A whiteboard in an office kitchen. The title of a 1967 poem about benevolent machine caretakers is crossed out; below it is written: Games in the Key of Life.]
 No zookeepers! With tulpas, life is not a problem to be solved, but a reality to be played.
-
-[Picture: The two men and the alien hologram throw their arms up and cheer.]
-And the only way to get there is together.
 
 ## One more thing
 
