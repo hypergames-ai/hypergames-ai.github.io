@@ -16,7 +16,7 @@ The full argument is in the Hypergames whitepaper: https://hypergames.ai/Hyperga
 
 **Magic circles define our reality**. Circles evolve through hyperreality games, or **"hypergames"**: belief-vs-belief contests whose verdicts become the new reality. **Hypergames have always existed**: wars, duels, elections, divorce courts.
 
-As we get augmented by personal AI and spatial devices, **the simulation can be digitized** in real time. Any circle can go digital, even a supermarket's. When **AI systems run hypergames** on a public ledger, anyone can build **a reputation that can't be faked**. Once **AI hypergames** can help us level up our reputation in real life, they'll be **as socially required as the smartphone**.
+As we get augmented by personal AI and spatial devices, **the simulation can be digitized in real time**. Any circle can go digital, even a supermarket's. When **AI systems run hypergames** on a public ledger, they help **level up reputations that can't be faked**. Look around any circle and **verified reputations pop up**. We believe **AI hypergaming will become as socially required as the smartphone**.
 
 ## Key terms
 
@@ -236,7 +236,7 @@ A brain weights evidence by precision. A society weights it by **attention**. Bu
 
 Recognition leaves a glowing residue: **aura**. Aura is common knowledge that someone commands attention: it makes the charismatic person in front of you feel magically distant. **The opposite of aura is desperation**. The loop: attention → common knowledge → aura → attention. The loop leaks: unrefreshed, aura fades.
 
-A hypergame concentrates attention onto a verdict. The verdict becomes common knowledge: the one signal precise enough to make an installed belief doubt itself. The winner's belief gains aura and feels more real; the loser's dims. Hypergame stakes are real: **winners gain AUTHORity**. It compounds.
+A hypergame concentrates attention onto a verdict. The verdict becomes common knowledge: a signal precise enough to make an installed belief doubt itself. The winner's belief gains aura and feels more real; the loser's dims. Hypergame stakes are real: **winners gain AUTHORity**, which compounds.
 
 ### The Overton Ratchet
 
