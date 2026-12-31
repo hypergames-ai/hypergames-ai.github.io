@@ -16,7 +16,7 @@ The full argument is in the Hypergames whitepaper: https://hypergames.ai/Hyperga
 
 **Magic circles define our reality**. Circles evolve through hyperreality games, or **"hypergames"**: belief-vs-belief contests whose verdicts become the new reality. **Hypergames have always existed**: wars, duels, elections, divorce courts.
 
-As we get augmented by personal AI and spatial devices, **the simulation can be digitized in real time**. Any circle can go digital, even a supermarket's. When **AI systems run hypergames** on a public ledger, they help **level up reputations that can't be faked**. Look around any circle and **verified reputations pop up**. We believe **AI hypergaming will become as socially required as the smartphone**.
+As we get augmented by personal AI and spatial devices, **the simulation can be digitized in real time**. Any circle can go digital, even a supermarket's. When **AI systems run hypergames** on a public ledger, they help **level up reputations that can't be faked**. Look around a circle and **verified reputations pop up**. We believe **AI hypergaming will become as socially required as smartphones**.
 
 ## Key terms
 
@@ -28,7 +28,7 @@ As we get augmented by personal AI and spatial devices, **the simulation can be 
 - **Frame**: the belief that gives a deed its meaning. Frames need to be believed to be seen.
 - **Augmented human**: a person augmented with social superpowers by AI and spatial computing.
 - **AI Merge**: the point where the physical HERE and the digital THERE merge, and personal AI co-authors our lives.
-- **DCR (Digital Consensus Reality)**: the digital side of consensus reality: digital selves, deeds witnessed and authenticated, and frames, reached through AR platforms that overlay the physical world.
+- **DCR (Digital Consensus Reality)**: the digital side of consensus reality: digital selves, deeds witnessed and authenticated, and frames, reached through spatial AI platforms that overlay the physical world.
 - **Digital self**: your digital identity plus its data, socially and legally part of you, kept in a portable pod you own.
 - **Personal AI**: the brains of your digital self.
 - **Self-opticon**: data from your AI wearables and nearby spatial sensors, continuously analyzed on-pod by your personal AI into event records. Your pod anchors record receipts to public witness-blockchains, so any record you share can later be checked against its receipt.
@@ -46,7 +46,7 @@ With 1980s video game consoles, cyberspace was a world trapped behind the fourth
 After the arrival of online games and social media, we tunneled through the fourth wall.
 **WE can now go THERE**
 
-With spatial AR headgear, the fourth wall is coming down.
+With spatial AI glasses, the fourth wall is coming down.
 **THERE is coming HERE**
 
 [Picture: Black-and-white photo of riders in a graffiti-covered 1980s subway car, looking around or reading a newspaper. Photo of a present-day subway car where nearly every rider is looking down at a phone.]
@@ -78,7 +78,7 @@ Personal AI will know everything about us, so it must be **100% private**. Our n
 
 After the AI Merge, HERE becomes a two-sided coin: physical and digital; THERE is gone.
 
-As an augmented human, your physical side is in ordinary consensus reality; your digital side is in **Digital Consensus Reality (DCR)**. You reach it through AR platforms (Apple, Google, Meta...) that provide an overlay on consensus reality. **The overlay doesn't map THERE to HERE: it clothes physical HERE with digital HERE.**
+As an augmented human, your physical side is in ordinary consensus reality; your digital side is in **Digital Consensus Reality (DCR)**. You reach it through spatial AI platforms (Apple, Google, Meta...) that provide an overlay on consensus reality. **The overlay doesn't map THERE to HERE: it clothes physical HERE with digital HERE.**
 
 The metaverse promised you could buy a magic ring in Fortnite and wear it in Roblox. In the DCR, you can wear that magic ring standing in line at McDonald's downtown, seen by everyone in AR glasses... and the person behind you can buy it off you before you reach the counter.
 
@@ -86,7 +86,7 @@ The metaverse promised you could buy a magic ring in Fortnite and wear it in Rob
 
 Today, our digital side is deposited into different social media accounts. After the AI Merge, these accounts unify into a digital self: the digital identity that clothes the physical, plus its mountain of data. **Your personal AI is its brains.** **Your digital self is (socially, legally) PART OF YOU.**
 
-It all lives in one logical place: **a portable pod you own**, hosted by personal AI vendors. Data from AI wearables and nearby spatial sensors is continuously analyzed on-pod by your personal AI, **generating event records**. Since AI makes everything fakeable, **pods anchor record receipts to public witness-blockchains**. Later, any record you share can be checked against its receipt.
+It all lives in one logical place: **a portable pod you own**, hosted by spatial AI vendors. Data from AI wearables and nearby spatial sensors is continuously analyzed on-pod by your personal AI, **generating event records**. Since AI makes everything fakeable, **pods anchor record receipts to public witness-blockchains**. Later, any record you share can be checked against its receipt.
 
 **Digital selves make outings serendipitous**. Standing in line at McDonald's, your wearables coordinate with spatial sensors and trusted execution environments (TEEs). You've advertised your magic ring for sale. The person behind you gets a for-sale notification from the store server and makes an offer.
 
@@ -124,7 +124,7 @@ Hyperreal framing turns THEM into rats. And rats are easy to kill.
 
 ### Hypergame Contests
 
-Hyperreality games, or **hypergames**, allow augmented humans to **showcase their human side**, competing in the areas where humans can uniquely outperform modern AI, such as:
+Hyperreality games, or **hypergames**, allow augmented humans to compete in the **areas where humans can uniquely outperform modern AI**, such as:
 
 1) Risk Taking: demonstrating courage
 2) Team vs Team Improvisations: stage, cooking, makeathons
@@ -160,7 +160,7 @@ Tulpas work nonstop, can grow fat digital wallets, and can hold millions of conv
 
 Courage is facing the fear of losing something valuable. Tulpas have no fear to overcome, so **they can't act courageously**: only humans can. **Tulpas can only become heroes by helping humans become heroes.**
 
-**Reputation echelons are the gate**: humans and tulpas deal at their own level.
+**Reputation echelons are the gate**: humans and tulpas deal with each other at the same level.
 
 [Picture: A smiling man in AR glasses sits at a coffee-shop table, talking to someone out of frame.]
 DCR Hypergames: you're meeting your full-time boss Big Al (tulpa), a big alien fish thing, in the coffee shop. You've been working for him for three months, and today you're introducing your friend to see if Big Al could hire him.
