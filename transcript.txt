@@ -10,7 +10,7 @@ The full argument is in the Hypergames whitepaper: https://hypergames.ai/Hyperga
 
 ## Executive Summary: The Next Wave Of AI Games
 
-**We are living in a simulation**: consensus reality. This **isn't Simulation Theory**. Wearing clothes and using money are ways **we simulate our beliefs into reality**.
+**We are living in a simulation**: consensus reality. This **isn't Simulation Theory**. Wearing clothes and using money are ways **we simulate beliefs into felt reality**.
 
 **The simulation is inside "magic circles"**: shared spaces, beliefs, rules and roles, bound by trust, destroyed by spoilsports. A supermarket is one. So is a match in Fortnite. **Our stories have no meaning outside our magic circles**.
 
@@ -20,7 +20,7 @@ As we get augmented by personal AI and spatial devices, **the simulation can be 
 
 ## Key terms
 
-- **Consensus reality**: the shared "simulation" we live in. Wearing clothes and using money are ways we simulate our beliefs into reality.
+- **Consensus reality**: the shared "simulation" we live in. Wearing clothes and using money are ways we simulate beliefs into felt reality.
 - **Magic circle**: a shared space with its beliefs, rules and roles, bound by trust and destroyed by spoilsports. A supermarket is one; so is a match in Fortnite.
 - **Hypergame**: short for "hyperreality game". A belief-vs-belief (frame-vs-frame) contest whose verdict becomes the new reality. Wars, duels, elections and divorce courts are old examples.
 - **Hyperreality**: Baudrillard's term for something imaginary that feels real, and that people talk about and act on as if it were real.
